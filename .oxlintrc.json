@@ -1,0 +1,242 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": [
+    "./node_modules/systomic/configs/recommended.json",
+    "./node_modules/systomic/configs/suggestions.json"
+  ],
+  "settings": {
+    "systomic": {
+      "alias": {
+        "@/": "src/",
+        "@uix/design-system/": "src/"
+      },
+      "packages": ["@uix/*"],
+      "stylesheets": ["src/app/*.css", "src/styles/*.css"]
+    }
+  },
+  "categories": {
+    "correctness": "off",
+    "suspicious": "off",
+    "perf": "off",
+    "style": "off",
+    "restriction": "off",
+    "pedantic": "off",
+    "nursery": "off"
+  },
+  "plugins": ["eslint", "typescript", "react", "import", "jsx-a11y", "promise", "nextjs"],
+  "jsPlugins": [
+    {
+      "name": "uix",
+      "specifier": "./lint/uix-plugin.js"
+    }
+  ],
+  "options": {
+    "maxWarnings": 0
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true,
+    "es2022": true
+  },
+  "rules": {
+    "constructor-super": "error",
+    "for-direction": "error",
+    "getter-return": "error",
+    "no-async-promise-executor": "error",
+    "no-case-declarations": "error",
+    "no-class-assign": "error",
+    "no-compare-neg-zero": "error",
+    "no-cond-assign": "error",
+    "no-const-assign": "error",
+    "no-constant-binary-expression": "error",
+    "no-constant-condition": "error",
+    "no-control-regex": "error",
+    "no-debugger": "error",
+    "no-delete-var": "error",
+    "no-dupe-class-members": "error",
+    "no-dupe-else-if": "error",
+    "no-dupe-keys": "error",
+    "no-duplicate-case": "error",
+    "no-empty": [
+      "error",
+      {
+        "allowEmptyCatch": true
+      }
+    ],
+    "no-empty-character-class": "error",
+    "no-empty-pattern": "error",
+    "no-empty-static-block": "error",
+    "no-ex-assign": "error",
+    "no-extra-boolean-cast": "error",
+    "no-fallthrough": "error",
+    "no-func-assign": "error",
+    "no-global-assign": "error",
+    "no-import-assign": "error",
+    "no-invalid-regexp": "error",
+    "no-irregular-whitespace": "error",
+    "no-loss-of-precision": "error",
+    "no-misleading-character-class": "error",
+    "no-new-native-nonconstructor": "error",
+    "no-nonoctal-decimal-escape": "error",
+    "no-obj-calls": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "no-self-assign": "error",
+    "no-setter-return": "error",
+    "no-shadow-restricted-names": "error",
+    "no-sparse-arrays": "error",
+    "no-this-before-super": "error",
+    "no-unreachable": "error",
+    "no-unsafe-finally": "error",
+    "no-unsafe-negation": "error",
+    "no-unsafe-optional-chaining": "error",
+    "no-unused-labels": "error",
+    "no-unused-private-class-members": "error",
+    "no-useless-backreference": "error",
+    "no-useless-catch": "error",
+    "no-useless-escape": "error",
+    "no-with": "error",
+    "require-yield": "error",
+    "use-isnan": "error",
+    "valid-typeof": "error",
+    "typescript/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-children-prop": "off",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "off",
+    "react/no-unknown-property": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "import/no-unassigned-import": "off",
+    "import/no-duplicates": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/aria-props": "error",
+    "jsx-a11y/aria-role": "error",
+    "jsx-a11y/role-has-required-aria-props": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "promise/catch-or-return": "error",
+    "promise/no-return-wrap": "error",
+    "nextjs/no-img-element": "error",
+    "nextjs/no-sync-scripts": "error",
+    "uix/no-physical-style-props": "error",
+    "uix/semantic-tokens-only": "error",
+    "uix/token-spacing-only": "error",
+    "uix/icon-button-needs-label": "error",
+    "uix/no-inline-svg": "error",
+    "uix/prefer-box-layout": "error",
+    "uix/no-ramp-values": "error",
+    "uix/no-rebuilt-primitives": "error",
+    "uix/closed-variants": "error",
+    "uix/no-boolean-variants": "error",
+    "uix/wrapped-libraries": "error",
+    "uix/concentric-border-radius": "error",
+    "uix/no-duplicate-primitives": "error",
+    "uix/primitive-naming": "error",
+    "uix/index-in-sync": "error",
+    "uix/complete-composition": "error",
+    "uix/no-deprecated": "error",
+    "systomic/no-hardcoded-values": [
+      "warn",
+      {
+        "allow": ["*: 1", "width: 28", "height: 28", "maxWidth: 640", "minHeight: 44"]
+      }
+    ],
+    "systomic/prefer-temporal": [
+      "warn",
+      {
+        "ignore": [
+          "src/lib/jalali.ts",
+          "design-system/primitives/Calendar.tsx",
+          "design-system/primitives/ShamsiCalendar.tsx",
+          "design-system/primitives/filters/filters-date.tsx",
+          "design-system/primitives/filters/filters-editors.tsx",
+          "design-system/primitives/filters/filters-query.tsx",
+          "src/components/docs/CalendarDemos.tsx",
+          "src/components/docs/FiltersDemos.tsx",
+          "src/components/docs/ShamsiCalendarDemos.tsx",
+          "src/components/docs/TriggerMenuDemos.tsx"
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/**"],
+      "rules": {
+        "systomic/no-hardcoded-values": [
+          "warn",
+          {
+            "ignore": ["src/styles/**"]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["tests/**"],
+      "rules": {
+        "systomic/animated-text-swap": "off"
+      }
+    },
+    {
+      "files": ["src/primitives/**", "src/icons/**"],
+      "rules": {
+        "uix/prefer-box-layout": "off"
+      }
+    },
+    {
+      "files": [".agents/**/*", "lint/**/*.{js,mjs,cjs}"],
+      "rules": {
+        "uix/no-physical-style-props": "off",
+        "uix/semantic-tokens-only": "off",
+        "uix/token-spacing-only": "off",
+        "uix/icon-button-needs-label": "off",
+        "uix/no-inline-svg": "off"
+      }
+    },
+    {
+      "files": ["scripts/**/*.{js,mjs,cjs}", "**/*.config.{js,mjs,cjs}"],
+      "env": {
+        "node": true
+      }
+    },
+    {
+      "files": ["**/*.config.{js,cjs}"],
+      "rules": {
+        "typescript/no-require-imports": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    "graphify-out/**",
+    "scripts/fixtures/**",
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/*.tsbuildinfo",
+    "docs/**"
+  ]
+}

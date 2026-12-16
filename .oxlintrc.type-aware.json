@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./.oxlintrc.json"],
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    "graphify-out/**",
+    "scripts/fixtures/**",
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/*.tsbuildinfo",
+    "docs/**"
+  ],
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/no-for-in-array": "error"
+  },
+  "overrides": [
+    {
+      "files": ["lint/*.test.mjs"],
+      "rules": {
+        "typescript/no-misused-promises": "off"
+      }
+    }
+  ]
+}
