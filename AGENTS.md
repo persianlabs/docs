@@ -27,6 +27,7 @@ Read `README.md` first. This file covers the rules and the PR workflow for agent
 - Provider logos are **hotlinked remote URLs** in `src/data/logos.ts`. Never download logo files or commit local copies. Missing or failed images fall back to the monogram.
 - Keep the repo minimal: no unused dependencies, tokens, styles, components, icons or local assets.
 - Production is `pnpm build` + `pnpm start`. `pnpm build` runs `generate-agent-files.mjs`, Next build, then `optimize-static-home.mjs` (strips framework JS from the prerendered home and injects `scripts/home-enhancer.js`).
+- Vercel Web Analytics uses `<Analytics />` from `@vercel/analytics/next` in `src/app/layout.tsx`. Since the optimized home has no Next.js runtime, `scripts/optimize-static-home.mjs` emits the static `/_vercel/insights/script.js` loader for Vercel builds (`VERCEL=1`). Keep both paths in sync.
 - Default production URL is `https://docs.persian-labs.ir`. Override with `SITE_URL` or `NEXT_PUBLIC_SITE_URL` at build time when needed.
 - The only kept agent skill is `.agents/skills/workspace/open-pr/SKILL.md`. Do not re-add other skills.
 

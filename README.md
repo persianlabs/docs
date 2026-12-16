@@ -176,3 +176,5 @@ pnpm start
 ```
 
 The default production domain is `https://docs.persian-labs.ir`. Override it with `SITE_URL` or `NEXT_PUBLIC_SITE_URL` at build time if needed. `pnpm build` strips the framework runtime from the prerendered home and injects the small inline search/theme enhancer; keep using `pnpm build` for production rather than serving a dev build.
+
+Vercel Web Analytics is wired with `@vercel/analytics` (`<Analytics />` in `src/app/layout.tsx`). Because the optimized home strips the Next.js runtime, `scripts/optimize-static-home.mjs` emits the equivalent static `/_vercel/insights/script.js` loader when `VERCEL=1` (set automatically on Vercel builds). Enable **Web Analytics** for the Vercel project; no environment variables are required.
