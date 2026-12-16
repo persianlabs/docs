@@ -1,0 +1,180 @@
+# Persian Labs Docs
+
+> دایرکتوری سرویس‌های ایرانی و خروجی‌های آمادهٔ آن‌ها برای LLM: llms.txt، llms-full، OpenAPI، MCP و Agent Skill.
+
+۵۵ سرویس ایرانی با مستندات آماده برای LLM. هر سرویس یک صفحهٔ Markdown در این سایت دارد: /services/<id>.md
+
+## فهرست سرویس‌ها
+
+- [آریانت (Ariaservice)](/services/ariaservice.md) — دسته: sms · وب‌سایت: https://ariaservice.net
+  - llms_txt: https://docs.ariaservice.net/llms.txt — 29,639 chars. Docs map for all Arianet cloud services including SMS.
+  - llms_full: https://docs.ariaservice.net/llms-full.txt — 1,339,775 chars. Entire documentation.
+  - llms_txt: https://docs.ariaservice.net/sms/api.md — 13,605 chars markdown. SMS web service on api.ariaservice.net/sms/v1 — send, delivery report, lines, templates, blocked numbers, webhook.
+- [آسانک (Asanak)](/services/asanak.md) — دسته: sms · وب‌سایت: https://asanak.com
+  - openapi: https://sms.asanak.ir/swagger — Swagger UI, linked from the official API docs. HTTP 403 (Cloudflare) from the check IP; probable JSON spec at https://sms.asanak.ir/swagger/v1/swagger.json (not fetched).
+- [آنلاین پیامک (Online Payamak)](/services/onlinepayamak.md) — دسته: sms · وب‌سایت: https://onlinepayamak.com
+  - llms_txt: https://onlinepayamak.com/llms.txt — Short (~461 chars) hand-written Persian brief listing key pages. Fetches were intermittent on 2026-12-16.
+- [اس ام اس آی پی (SMS IP)](/services/smsip.md) — دسته: sms · وب‌سایت: https://smsip.ir
+  - openapi: https://api.smsip.ir/swagger/v1/swagger.json — OpenAPI 3.0.4, title 'RESTful Api-V1', 81,316 bytes, 8 paths (/api/v1/auth/token, /api/v1/messages/send, /messages/send/bulk, /messages/send/template, /messages/status, …). Swagger UI: https://api.smsip.ir/swagger/index.html
+- [اس ام اس دات آی آر (ایده پردازان) (SMS.ir)](/services/sms-ir.md) — دسته: sms · وب‌سایت: https://sms.ir
+  - openapi: https://api.sms.ir/swagger/v1/swagger.json — OpenAPI 3.0.4, title 'sms.ir لیست وب سرویس های سامانه پیامک', 50,420 bytes, 17 paths, servers https://api.sms.ir. Swagger UI: https://api.sms.ir/swagger/index.html
+  - mcp: https://mcp.sms.ir/v1 — Official MCP server on sms.ir domain. OAuth 2.0 + SMS.ir API key. Landing: https://mcp.sms.ir/ ; token: https://mcp.sms.ir/connect/token ; discovery: https://mcp.sms.ir/.well-known/openid-configuration
+  - mcp: https://github.com/ali-toghiani/sms-ir-mcp — Community Python MCP server (env SMSIR_API_KEY; SMSIR_ALLOW_SEND); listed on mcpfarsi.ir/servers/sms-ir
+- [اوتی‌پای (OTPy)](/services/otpy.md) — دسته: sms · وب‌سایت: https://otpy.ir
+  - llms_txt: https://otpy.ir/llms.txt — 10,411 chars. Hand-written brief: API, SDK, CLI, MCP, free quota, docs links.
+  - mcp: https://otpy.ir/docs — MCP server is distributed via npm: npx -y @o-t-p-y/mcp (stdio). Env: OTPY_API_KEY + OTPY_USER_KEY. Setup details in docs.
+- [ایران ناتیفیکیشن (IRNoti)](/services/irnoti.md) — دسته: sms · وب‌سایت: https://irnoti.com
+  - llms_txt: https://irnoti.com/llms.txt — 90,561 chars. Full site index/guide written for LLM agents; links per-topic roadmap llms.txt files.
+  - llms_full: https://irnoti.com/llms-full.txt — 370,554 chars. Complete docs dump.
+  - openapi: https://irnoti.com/openapi.json — OpenAPI JSON (606,332 bytes); identical at https://irnoti.com/docs/openapi.json.
+  - mcp: https://irnoti.com/mcp — Official MCP endpoint (API-key auth). Info page: https://irnoti.com/mcp-server
+  - llms_txt: https://irnoti.com/roadmap/llms.txt — Roadmap index for agents. Per-topic files exist, e.g. /roadmap/sms/llms.txt, /roadmap/otp/llms.txt, /roadmap/api/llms.txt, /roadmap/wallet/llms.txt, /roadmap/widget/llms.txt, /roadmap/operator-phone/llms.txt
+- [بهین اس ام اس (Behin SMS)](/services/behinsms.md) — دسته: sms · وب‌سایت: https://behinsms.com
+  - llms_txt: https://behinsms.com/llms.txt — 2,836 chars. Yoast auto-generated page index; not an API contract.
+- [پارس گرین (ParsGreen)](/services/parsgreen.md) — دسته: sms · وب‌سایت: https://www.parsgreen.com
+  - openapi: https://sms.parsgreen.ir/swagger/docs/v2 — Swagger 2.0 JSON, title 'Sms Api', version v2, host sms.parsgreen.ir, 31 paths (/Apiv2/Contact/*, …), 31,608 bytes. Swagger UI: https://sms.parsgreen.ir/swagger/ui/index
+- [پیام رسان (Payam Resan)](/services/payam-resan.md) — دسته: sms · وب‌سایت: https://payam-resan.com
+  - openapi: https://api.sms-webservice.com/api/V3/swagger.json — OpenAPI 3.0.0, title 'راهنمای وب‌سرویس پیامک V3', 82,788 bytes, 11 paths (/api/V3/Send, /SendBulk, /SendMultiple, /SendTokenSingle, …). Sandbox: replace /api/V3 with /api/V3SandBox. Swagger UI: http://api.sms-webservice.com/swagger/ui/index
+- [سان وی (راه آفتاب) (SunWay SMS)](/services/sunwaysms.md) — دسته: sms · وب‌سایت: https://sunwaysms.com
+  - llms_txt: https://sunwaysms.com/llms.txt — 31,361 chars. Rank Math auto-generated page/blog index; not an API contract.
+- [فراز اس ام اس (FarazSMS)](/services/farazsms.md) — دسته: sms · وب‌سایت: https://farazsms.com
+  - llms_txt: https://panel.farazsms.com/web-service-llms.txt — LLM-friendly full web-service reference (28,956 chars). Base URL https://api.iranpayamak.com, Api-Key header, send/pattern-OTP/bulk/phonebook/report methods.
+  - llms_txt: https://docs.farazsms.com/llms.txt — Docs index (1,314 chars); points to the OpenAPI spec and interactive reference.
+  - openapi: https://docs.farazsms.com/openapi.json — OpenAPI 3.1 (181,158 bytes). Complete request/response schemas and error shapes.
+  - llms_txt: https://farazsms.com/llms.txt — Yoast auto-generated page index (6,047 chars). Marketing pages only, not an API contract.
+- [فری اس ام اس (Free-SMS)](/services/free-sms.md) — دسته: sms · وب‌سایت: https://free-sms.ir
+  - llms_txt: https://free-sms.ir/llms.txt — 42,120 chars. Hand-written Persian LLM brief: plans, pricing, features, APIs.
+  - llms_full: https://free-sms.ir/llms-full.txt — 174,269 chars. Full technical knowledge base (includes market/competitor notes).
+- [قاصدک (Ghasedak)](/services/ghasedak.md) — دسته: sms · وب‌سایت: https://ghasedak.me
+  - mcp: https://github.com/BehdadAbadian/ghasedak-mcp — Community MCP server (not from Ghasedak). npm: ghasedak-mcp@0.1.0 ; env GHASEDAK_API_KEY. Tools: get_balance, get_delivery_status, send_sms, send_bulk_sms, send_otp. Listed on mcpfarsi.ir/servers/ghasedak
+- [کاوه نگار (Kavenegar)](/services/kavenegar.md) — دسته: sms · وب‌سایت: https://kavenegar.com
+  - mcp: https://github.com/theYahia/kavenegar-mcp — Community MCP server (not from Kavenegar). npm: @theyahia/kavenegar-mcp ; env KAVENEGAR_API_KEY. Tools: send_sms, send_bulk_sms, send_otp, lookup, get_delivery_status, list_outbox, get_balance, get_account_info. Listed on mcpfarsi.ir/servers/kavenegar
+- [کندو اس ام اس (Candoo SMS)](/services/candoosms.md) — دسته: sms · وب‌سایت: https://candoosms.ir
+  - llms_txt: https://candoosms.ir/llms.txt — 1,384 chars. Hand-written facts + crawler instructions; canonical host is candoosms.ir (not .com).
+- [لیمو اس ام اس (LimoSMS)](/services/limosms.md) — دسته: sms · وب‌سایت: https://limosms.com
+  - openapi: https://api.limosms.com/swagger/v1/swagger.json — OpenAPI 3.0.1, title 'API Panel', v1, 32,287 bytes, 24 paths (/api/SendSms, /api/SendSmsFromForm, /api/fastsendsms, /api/sendpeertopeersms, /api/getstatus, …). Swagger UI: https://api.limosms.com/swagger/index.html
+- [ماه پیامک (MoonPayamak)](/services/moonpayamak.md) — دسته: sms · وب‌سایت: https://moonpayamak.ir
+  - llms_txt: https://moonpayamak.ir/llms.txt — 7,803 chars. Rank Math auto-generated page/blog index (not an API contract). Title inside the file reads 'سیگنال پیامک : سامانه پیشرفته پیامکی | پنل اس ام اس'.
+- [مکث اس ام اس (MaxSMS)](/services/maxsms.md) — دسته: sms · وب‌سایت: https://maxsms.co
+  - llms_txt: https://maxsms.co/llms.txt — 3,933 chars. Yoast auto-generated page index (pages + posts); not an API contract.
+- [نوین پیامک (NovinMSG)](/services/novinmsg.md) — دسته: sms · وب‌سایت: https://novinmsg.ir
+  - llms_txt: https://novinmsg.ir/llms.txt — 630 chars. Hand-written brief (English + Persian) with Key Pages (Home, About, Services, Products, Blog, Contact) and FAQ/Support links.
+- [آبان گیت وی (AbanGateway)](/services/abangateway.md) — دسته: payment · وب‌سایت: https://abangateway.ir
+  - llms_txt: https://abangateway.ir/llms.txt — 24,159 chars. Persian; product overview, how card-to-card matching works, API/webhook docs links, SDK info, pricing.
+- [ایران‌درگاه (IranDargah)](/services/irandargah.md) — دسته: payment · وب‌سایت: https://irandargah.com
+  - mcp: https://partner-api.irandargah.com/mcp — Official MCP server (Streamable HTTP; POST; GET returns 405 JSON-RPC 'Method not allowed.'). Auth token env in docs: IRANDARGAH_MCP_TOKEN. Setup sections for Claude Desktop/Cursor, Claude Code, Codex, VS Code Copilot in docs.irandargah.com.
+- [بازارپی (BazaarPay)](/services/bazaarpay.md) — دسته: payment · وب‌سایت: https://gateway.bazaar-pay.ir
+  - llms_txt: https://gateway.bazaar-pay.ir/llms.txt — 7,794 chars. Overview, docs index, OpenAPI/Postman/catalog links, MCP server details.
+  - llms_full: https://gateway.bazaar-pay.ir/llms-full.txt — 79,164 chars. Full service reference (IBAN inquiry, card→IBAN, card inquiry, Shahkar, national-code matching, identity, credit, postal code, Sayad cheque, legal entity, biometric KYC, SMS, digital contracts, …).
+  - openapi: https://gateway.bazaar-pay.ir/api/v1/public/openapi.json — OpenAPI 3.1.0, title 'مستندات فنی بازارپی', 111 paths, servers https://gateway.bazaar-pay.ir (428,130 bytes).
+  - openapi: https://gateway.bazaar-pay.ir/api/v1/public/control-openapi.json — OpenAPI 3.0.3, title 'BazaarPay control-plane API', 129 paths (292,583 bytes) — keys, usage, webhooks, batch requests.
+  - mcp: https://gateway.bazaar-pay.ir/mcp — Official MCP server (Streamable HTTP). Header: Authorization: Bearer <apiKey>:<secretKey>. Tools: list_services, describe_endpoint, call_api.
+- [پی‌پینگ (PayPing)](/services/payping.md) — دسته: payment · وب‌سایت: https://payping.ir
+  - openapi: https://statics.payping.ir/openapi.json — OpenAPI 3.0.0, title 'مستندات سرویس‌های پلتفرم مالی پی‌پینگ', version v1-v2-v3, 59 paths, servers https://api.payping.ir/ (272,721 bytes). Rendered via ReDoc at https://docs.payping.ir/
+  - mcp: https://github.com/sepehr071/payping-mcp — Community MCP server (unofficial; README says so): balance, sales, transactions, customers, products, coupons, invoices, payment links.
+  - local_guide: /services/payping.md#local-documentation — PayPing Payment v3 integration guide
+- [تاباپی (TabaPay)](/services/tabapay.md) — دسته: payment · وب‌سایت: https://tabapay.ir
+  - llms_txt: https://tabapay.ir/llms.txt — 4,387 chars. Persian overview with links to homepage, plugins, API guide (/docs/api), blog, pricing, FAQ.
+- [زرین‌پال (ZarinPal)](/services/zarinpal.md) — دسته: payment · وب‌سایت: https://www.zarinpal.com
+  - mcp: https://www.zarinpal.com/docs/mcp — Official ZarinPal docs MCP server (Streamable HTTP, POST only; GET returns 405). No auth/API key needed. Tools: search_docs, get_doc, list_docs, get_error_code.
+  - mcp: https://mcp.mcpservers.ir/mcp — Third-party payment-link MCP wrapper by MCPServers.ir (provider: MCPServers, not ZarinPal). Tools: zarinpal_request_payment, zarinpal_verify_payment. Listing: https://mcpservers.ir/servers/zarinpal
+- [زیبال (Zibal)](/services/zibal.md) — دسته: payment · وب‌سایت: https://zibal.ir
+  - llms_txt: https://zibal.ir/llms.txt — 10,076 chars, Persian. Product facts, fees, docs links, API hint (POST https://gateway.zibal.ir/v1/request).
+  - agent_skill: https://github.com/zibalco/zibal-payment-skill — Official agent skill for the payment gateway. Install: npx skills add zibalco/zibal-payment-skill (env ZIBAL_MERCHANT). Ships Express, Next.js, Laravel, Django, FastAPI samples.
+  - agent_skill: https://github.com/zibalco/zibal-ebank-skill — Official agent skill for corporate banking (transfers, balance, statements). Install: npx skills add zibalco/zibal-ebank-skill (API token from panel).
+  - mcp: https://mcp.mcpservers.ir/mcp — Third-party MCP wrapper by MCPServers.ir (provider: MCPServers, not Zibal). Listing: https://mcpservers.ir/servers/zibal — zibal_request_payment, zibal_verify_payment, zibal_inquire_payment, wallets, reports, settlements, refunds.
+- [سپ (پرداخت الکترونیک سامان) (SEP (Saman Electronic Payment))](/services/sep.md) — دسته: payment · وب‌سایت: https://sep.ir
+  - local_guide: /services/sep.md#local-documentation — SEP / Saman Electronic Payment — Internet Payment Gateway integration guide
+- [سپال (Sepal)](/services/sepal.md) — دسته: payment · وب‌سایت: https://sepal.ir
+  - llms_txt: https://sepal.ir/llms.txt — 1,318 chars. Hand-written: claims, products, fee facts, site map, contacts.
+- [واریزا (Variza)](/services/variza.md) — دسته: payment · وب‌سایت: https://variza.ir
+  - llms_txt: https://variza.ir/llms.txt — 7,591 chars. Persian; how it works, plans/pricing, developer docs links, API + webhook details.
+- [آوال‌ای‌آی (AvalAI)](/services/avalai.md) — دسته: ai · وب‌سایت: https://avalai.ir
+  - llms_txt: https://docs.avalai.ir/llms.txt — 330,626 chars — full API docs for LLMs (models, pricing, auth, references).
+- [باکس‌ای‌پی‌آی (BoxAPI)](/services/boxapi.md) — دسته: ai · وب‌سایت: https://boxapi.ir
+  - llms_txt: https://boxapi.ir/llms.txt — 2,212 chars — Yoast auto-generated page index (not an API contract).
+- [جی‌اف‌دبلیو‌ای‌پی‌آی (GFwAPI)](/services/gfwapi.md) — دسته: ai · وب‌سایت: https://api.gfwdev.ir
+  - llms_txt: https://api.gfwdev.ir/llms.txt — 3,316 chars — AI-ready index with base URL, auth, endpoint table.
+  - llms_full: https://api.gfwdev.ir/docs/llms-full.txt — 28,067 chars — complete single-file reference for AI context.
+- [دیپ‌فا (DeepFA)](/services/deepfa.md) — دسته: ai · وب‌سایت: https://deepfa.ir
+  - llms_txt: https://deepfa.ir/llms.txt — 17,492 chars — platform and API brief.
+- [ژرف (ZharfAI)](/services/zharf.md) — دسته: ai · وب‌سایت: https://zharf.ai
+  - llms_txt: https://zharf.ai/llms.txt — 15,501 chars — company/product brief.
+  - llms_txt: https://docs.zharf.ai/llms.txt — 8,845 chars — developer docs index for the Zharf API platform.
+  - llms_full: https://docs.zharf.ai/llms-full.txt — 146,291 chars — full developer docs.
+  - openapi: https://docs.zharf.ai/openapi.json — OpenAPI, title 'Zharf API' (265,265 bytes).
+- [گپ جی‌پی‌تی (GapGPT)](/services/gapgpt.md) — دسته: ai · وب‌سایت: https://gapgpt.ir
+  - llms_txt: https://gapgpt.ir/llms.txt — 7,338 chars — Persian/English product brief + selected public pages.
+  - llms_txt: https://gapgpt.app/llms.txt — Same 7,338-char file on the .app domain.
+- [نِت اَرز (NetArz)](/services/netarz.md) — دسته: ai · وب‌سایت: https://netarz.ir
+  - llms_txt: https://netarz.ir/llms.txt — 16,143 chars — catalog/policy brief for LLMs.
+  - llms_full: https://netarz.ir/llms-full.txt — 22,185 chars — full file.
+- [وان‌ایکس‌ای‌آی (1xAi)](/services/1xai.md) — دسته: ai · وب‌سایت: https://1xai.ir
+  - llms_txt: https://1xai.ir/llms.txt — 74,662 chars — full platform/API guide for LLMs.
+  - openapi: https://1xai.ir/openapi.json — OpenAPI 3.1.0, title '1xAi API' (196,173 bytes).
+  - mcp: https://1xai.ir/v1/mcp — MCP server endpoint; landing/instructions: https://1xai.ir/mcp ('API key in Claude Code, Cursor, Claude Desktop').
+- [هوشی (Hooshi)](/services/hooshi.md) — دسته: ai · وب‌سایت: https://hooshi.ai
+  - llms_txt: https://hooshi.ai/llms.txt — 15,990 chars — platform brief for LLMs.
+  - llms_full: https://hooshi.ai/llms-full.txt — 19,542 chars — full knowledge file (every article).
+  - openapi: https://hooshi.ai/openapi.json — OpenAPI, title 'Hooshi Unified API' (47,157 bytes).
+- [هیبانا (Hibana)](/services/hibana.md) — دسته: ai · وب‌سایت: https://hibanacloud.ir
+  - llms_txt: https://hibanacloud.ir/llms.txt — 52,728 chars — full Persian gateway guide for LLMs.
+  - openapi: https://hibanacloud.ir/openapi.json — OpenAPI, title 'Hibana AI API' (38,898 bytes).
+- [آروان‌کلاد (ArvanCloud)](/services/arvancloud.md) — دسته: cloud · وب‌سایت: https://www.arvancloud.ir
+  - mcp: https://mcp.arvancloud.ir — Official ArvanCloud MCP Server (Streamable HTTP). Auth header `Arvancloud-Api-Key` (machine-user API key with required permissions). Toolset selector header `X-Mcp-Toolsets`. Docs: https://docs.arvancloud.ir/fa/developer-tools/mcp
+- [ایران سرور (IranServer)](/services/iranserver.md) — دسته: cloud · وب‌سایت: https://www.iranserver.com
+  - llms_txt: https://iranserver.com/llms.txt — 4,358 chars — host/VPS/dedicated/domains overview and links.
+- [لیارا (Liara)](/services/liara.md) — دسته: cloud · وب‌سایت: https://liara.ir
+  - llms_txt: https://liara.ir/llms.txt — 7,633 chars — Persian cloud services overview for LLMs.
+  - llms_txt: https://developers.liara.ir/llms.txt — 72,468 chars — Liara OpenAPI Docs index (Platform Core API, …).
+  - llms_full: https://developers.liara.ir/llms-full.txt — 132,236 chars — full combined docs.
+  - llms_txt: https://docs.liara.ir/llms.txt — 1,604 chars — docs map (PaaS, AIaaS, … markdown links).
+- [هم‌روش (Hamravesh)](/services/hamravesh.md) — دسته: cloud · وب‌سایت: https://hamravesh.com
+  - llms_txt: https://hamravesh.com/llms.txt — 5,964 chars — company/product brief.
+  - llms_full: https://hamravesh.com/llms-full.txt — 48,063 chars — all public marketing pages.
+  - llms_txt: https://docs.hamravesh.com/llms.txt — 3,192 chars — official docs index.
+  - llms_full: https://docs.hamravesh.com/llms-full.txt — 848,178 chars — full official docs.
+- [ال‌امضا (elEMZA)](/services/elemza.md) — دسته: identity · وب‌سایت: https://elemza.com
+  - llms_txt: https://elemza.com/llms.txt — 8,033 chars — product facts, legal claims, features, pages.
+- [پلتفرم ابری وب‌سرویس api.ir (api.ir)](/services/api-ir.md) — دسته: identity · وب‌سایت: https://www.api.ir
+  - llms_txt: https://api.ir/llms.txt — Yoast-generated page index (~4,177 chars; verified in Chrome 2026-12-16; plain fetch timed out from check IP).
+- [فینوتک (Finnotech)](/services/finnotech.md) — دسته: identity · وب‌سایت: https://finnotech.ir
+  - llms_txt: https://finnotech.ir/llms.txt — 2,489 chars — company/API brief.
+  - llms_txt: https://docs.finnotech.ir/llms.txt — 2,461 chars — public Open Banking REST docs index (OAuth guide, services).
+  - openapi: https://docs.finnotech.ir/openapi-public.json — OpenAPI 3.1.0, title 'مستندات API فینوتک | بانکداری باز و سرویس‌های استعلام', 1,164,171 bytes.
+- [ارزدیجیتال (ArzDigital)](/services/arzdigital.md) — دسته: crypto · وب‌سایت: https://arzdigital.com
+  - llms_txt: https://arzdigital.com/llms.txt — 11,497 chars — site guide for LLMs.
+- [نوبیتکس (Nobitex)](/services/nobitex.md) — دسته: crypto · وب‌سایت: https://nobitex.ir
+  - openapi: https://apidocs.nobitex.ir/openapi/options.yaml — OpenAPI 3.0.3 YAML (options). One YAML per domain: e.g. spot_trade.yaml, margin_trade.yaml, websocket.yaml, auth.yaml, api_key.yaml, address_book.yaml, deposit_address.yaml, withdraw.yaml under https://apidocs.nobitex.ir/openapi/<name>.yaml
+- [والکس (Wallex)](/services/wallex.md) — دسته: crypto · وب‌سایت: https://wallex.ir
+  - mcp: https://api.wallex.ir/mcp — Official Wallex MCP. Landing page https://wallex.ir/landing/mcp links client setup for Claude, Gemini CLI, Codex, etc.
+- [بله (Bale)](/services/bale.md) — دسته: messaging · وب‌سایت: https://bale.ai
+  - openapi: https://tapi.bale.ai/swagger/swagger.json — Swagger 2.0 JSON, title 'Bale bot API', 21 paths, host tapi.bale.ai (65,065 bytes). Telegram-Bot-API-style endpoints: /bot{token}/sendMessage, getUpdates, setWebhook, sendPhoto, sendDocument, sendInvoice, …
+- [یونیوم (Uniom)](/services/uniom.md) — دسته: messaging · وب‌سایت: https://uniomi.ir
+  - llms_txt: https://uniomi.ir/llms.txt — 1,439 chars. Overview, docs/API/MCP links, auth (PAT bearer tokens with read/write scopes).
+  - openapi: https://api.uniomi.ir/openapi.json — Machine-readable API schema listed in llms.txt (bearer PAT; scopes read, write). Fetch timed out during check.
+  - mcp: https://mcp.uniom.ir/mcp — MCP server endpoint (per /mcp quick-start page). Send messages, receive updates, manage chats, stage files via connected accounts.
+- [جاباما (Jabama)](/services/jabama.md) — دسته: ecommerce · وب‌سایت: https://jabama.com
+  - llms_txt: https://jabama.com/llms.txt — 12,970 chars — destination hierarchy (zone → province → city → local area → POI), booking info.
+- [تیپاکس (Tipax)](/services/tipax.md) — دسته: logistics · وب‌سایت: https://www.tipaxco.com
+  - openapi: https://omtestapi.tipax.ir/swagger/v4/swagger.json — OpenAPI 3.0.1, title 'API V4', 81 paths, 334,906 bytes (test host). Swagger UI: https://omtestapi.tipax.ir/swagger/index.html?urls.primaryName=V4+Docs
+  - openapi: https://omtestapi.tipax.ir/swagger/v3/swagger.json — OpenAPI 3.0.1, v3 spec, 492,452 bytes. Swagger UI: https://omtestapi.tipax.ir/swagger/index.html?urls.primaryName=V3+Docs
+- [نشان (Neshan)](/services/neshan.md) — دسته: map · وب‌سایت: https://neshan.org
+  - mcp: https://api.neshan.org/mcp — Official Neshan MCP Server. Header `Api-Key: <YOUR_API_KEY>`. 17 tools: place search, geocoding/reverse, routing (car/motorcycle/walking; live/historical traffic), TSP, map matching, isochrone, … Docs: https://li.neshan.org/docs/mcp ; tools: https://li.neshan.org/docs/mcp/tools
+
+## فهرست دسته‌بندی‌ها
+
+- [پیامک (SMS)](/categories/sms.md) — ۲۰ سرویس · پنل‌های پیامکی برای ارسال پیامک تکی، خدماتی و تبلیغاتی.
+- [پرداخت (Payment)](/categories/payment.md) — ۱۰ سرویس · درگاه‌های پرداخت آنلاین و سرویس‌های تجارت الکترونیک.
+- [هوش مصنوعی (AI)](/categories/ai.md) — ۱۰ سرویس · مدل‌های زبانی و APIهای هوش مصنوعی برای ساخت دستیارها.
+- [ابر (Cloud)](/categories/cloud.md) — ۴ سرویس · زیرساخت ابری، سرور مجازی و سرویس‌های میزبانی.
+- [هویت (Identity)](/categories/identity.md) — ۳ سرویس · احراز هویت، استعلام‌های ثبت‌احوال و امضای دیجیتال.
+- [رمزارز (Crypto)](/categories/crypto.md) — ۳ سرویس · صرافی‌ها و APIهای بازار رمزارز برای معامله و دادهٔ قیمت.
+- [پیام‌رسان (Messaging)](/categories/messaging.md) — ۲ سرویس · پیام‌رسان‌ها و بات‌های گفت‌وگو برای کسب‌وکارها.
+- [فروشگاهی (E-commerce)](/categories/ecommerce.md) — ۱ سرویس · پلتفرم‌های فروش آنلاین و ساخت فروشگاه اینترنتی.
+- [حمل‌ونقل (Logistics)](/categories/logistics.md) — ۱ سرویس · ارسال مرسوله و رهگیری لجستیک.
+- [نقشه (Map)](/categories/map.md) — ۱ سرویس · سرویس‌های نقشه، مسیریابی و داده‌های مکانی.
+
+## درباره
+
+این فایل فهرست ماشین‌خوان سرویس‌ها و دسته‌بندی‌های دایرکتوری است. برای هر سرویس و دسته‌بندی، نشانی صفحهٔ Markdown آن و برای سرویس‌ها نشانی خروجی‌های رسمی ارائه‌شده (llms.txt، OpenAPI، MCP و دیگر خروجی‌ها) درج شده است.

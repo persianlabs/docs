@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://docs.persian-labs.ir/sitemap.xml
