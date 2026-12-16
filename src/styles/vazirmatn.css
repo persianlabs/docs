@@ -1,0 +1,11 @@
+/* Vazirmatn 33.003 — Persian/Arabic and Latin. SIL OFL 1.1, see
+   fonts/OFL.txt. The variable face covers Persian, Arabic, Latin and digits,
+   so one family handles the whole interface without a fallback jump between
+   scripts. Import this file once before the app's globals. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
